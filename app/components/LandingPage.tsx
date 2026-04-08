@@ -1002,7 +1002,7 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-2">
             <a
-              href="/login"
+              href="https://acceptable-reverence-production.up.railway.app/dashboard/login"
               className="font-semibold rounded-full"
               style={{ fontSize: 14, padding: "8px 18px", border: "1px solid #00C9A7", color: "#00C9A7", background: "transparent", textDecoration: "none", display: "inline-block" }}
             >
@@ -1078,7 +1078,7 @@ export default function LandingPage() {
                     >EN</button>
                   </div>
                   <a
-                    href="/login"
+                    href="https://acceptable-reverence-production.up.railway.app/dashboard/login"
                     className="w-full py-3 rounded-xl font-semibold mb-2 flex items-center justify-center"
                     style={{ border: "1px solid #00C9A7", color: "#00C9A7", background: "transparent", fontSize: 15, textDecoration: "none" }}
                   >
