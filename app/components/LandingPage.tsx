@@ -17,7 +17,7 @@ import {
 
 const copy = {
   en: {
-    nav: { howItWorks: "How it works", features: "Functions", pricing: "Pricing", faq: "FAQ", demo: "Request a demo" },
+    nav: { howItWorks: "How it works", features: "Functions", pricing: "Pricing", faq: "FAQ", demo: "Request a demo", login: "Sign in" },
     hero: {
       headline: "Your phone is ringing.\nNo one picks up.",
       subtext: "Jana answers every call, books appointments and relieves your reception — around the clock.",
@@ -277,7 +277,7 @@ const copy = {
   },
 
   de: {
-    nav: { howItWorks: "Ablauf", features: "Funktionen", pricing: "Preise", faq: "FAQ", demo: "Demo anfragen" },
+    nav: { howItWorks: "Ablauf", features: "Funktionen", pricing: "Preise", faq: "FAQ", demo: "Demo anfragen", login: "Anmelden" },
     hero: {
       headline: "Ihr Empfang klingelt.\nNiemand hebt ab.",
       subtext: "Jana beantwortet jeden Anruf, bucht Termine und entlastet Ihren Empfang — rund um die Uhr.",
@@ -1000,13 +1000,22 @@ export default function LandingPage() {
             </div>
             <span className="font-serif text-lg tracking-tight" style={{ color: "#1A1A1A" }}>jana</span>
           </div>
-          <button
-            onClick={() => setModalOpen(true)}
-            className="btn-primary text-white font-semibold rounded-lg"
-            style={{ background: "#00C9A7", fontSize: 14, padding: "9px 18px" }}
-          >
-            {t.nav.demo}
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href="/login"
+              className="font-semibold rounded-full"
+              style={{ fontSize: 14, padding: "8px 18px", border: "1px solid #00C9A7", color: "#00C9A7", background: "transparent", textDecoration: "none", display: "inline-block" }}
+            >
+              {t.nav.login}
+            </a>
+            <button
+              onClick={() => setModalOpen(true)}
+              className="btn-primary text-white font-semibold rounded-lg"
+              style={{ background: "#00C9A7", fontSize: 14, padding: "9px 18px" }}
+            >
+              {t.nav.demo}
+            </button>
+          </div>
         </nav>
 
         {/* ── Drawer ─────────────────────────────────────────────── */}
@@ -1068,6 +1077,13 @@ export default function LandingPage() {
                       style={{ background: lang === "en" ? "#00C9A7" : "transparent", color: lang === "en" ? "white" : "#6B7280" }}
                     >EN</button>
                   </div>
+                  <a
+                    href="/login"
+                    className="w-full py-3 rounded-xl font-semibold mb-2 flex items-center justify-center"
+                    style={{ border: "1px solid #00C9A7", color: "#00C9A7", background: "transparent", fontSize: 15, textDecoration: "none" }}
+                  >
+                    {t.nav.login}
+                  </a>
                   <button
                     onClick={() => { setDrawerOpen(false); setModalOpen(true); }}
                     className="w-full py-3 rounded-xl text-white font-semibold"
