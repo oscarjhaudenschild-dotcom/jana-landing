@@ -32,28 +32,62 @@ body {
   font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 
-/* Surface sections also carry the dot pattern */
-.surface-pattern {
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.055) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Noise texture overlay for hero */
+/* ── Noise texture — hero & dark sections ──────────────────────── */
 .hero-noise::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px 200px;
   mix-blend-mode: overlay;
+  z-index: 0;
 }
 
-/* Button hover lift */
+/* ── Grain texture — light sections ───────────────────────────── */
+.grain-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px 150px;
+  z-index: 0;
+}
+
+/* ── Teal radial glow — hero right side ───────────────────────── */
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 65%;
+  height: 120%;
+  background: radial-gradient(ellipse at 60% 40%, rgba(0,201,167,0.13) 0%, rgba(0,201,167,0.04) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Button hover lift ─────────────────────────────────────────── */
 .btn-primary {
-  transition: background-color 0.25s ease-out, transform 0.25s ease-out,
-    box-shadow 0.25s ease-out;
+  transition: background-color 0.2s ease-out, transform 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  background-size: 200% 100%;
+  background-position: -200% center;
+  transition: background-position 0.5s ease;
+}
+.btn-primary:hover::after {
+  background-position: 200% center;
 }
 .btn-primary:hover {
   transform: translateY(-1px);
@@ -61,32 +95,76 @@ body {
 }
 
 .btn-secondary {
-  transition: background-color 0.25s ease-out, border-color 0.25s ease-out,
-    transform 0.25s ease-out;
+  transition: color 0.2s ease-out, transform 0.2s ease-out;
 }
 .btn-secondary:hover {
   transform: translateY(-1px);
+  color: rgba(255,255,255,0.75);
 }
 
-/* Scale transition on cards */
+/* ── Card hover — teal glow ────────────────────────────────────── */
 .card-hover {
-  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.25s ease-out;
 }
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,201,167,0.25);
+  border-color: rgba(0,201,167,0.35) !important;
 }
 
-/* Drawer overlay */
+/* ── Floating animation — hero mockup ─────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: scale(0.93) translateY(0px); }
+  50%       { transform: scale(0.93) translateY(-10px); }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+  transform-origin: top right;
+}
+
+/* ── Stat numbers — editorial gradient ────────────────────────── */
+.stat-num {
+  background: linear-gradient(135deg, #00C9A7 0%, #3de8cc 60%, #00b396 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section pill ──────────────────────────────────────────────── */
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid rgba(0, 201, 167, 0.35);
+  border-radius: 100px;
+  padding: 5px 13px 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #00C9A7;
+  margin-bottom: 20px;
+  letter-spacing: 0.01em;
+}
+.section-pill::before {
+  content: "●";
+  color: #00C9A7;
+  font-size: 7px;
+}
+.section-pill-dark {
+  border-color: rgba(0, 201, 167, 0.3);
+  color: rgba(0, 201, 167, 0.9);
+}
+
+/* ── Drawer overlay ────────────────────────────────────────────── */
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.55);
   z-index: 45;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
 }
 
-/* Nav drawer */
+/* ── Nav drawer ────────────────────────────────────────────────── */
 .nav-drawer {
   position: fixed;
   top: 0;
@@ -96,25 +174,15 @@ body {
   background: white;
   z-index: 50;
   padding: 24px;
-  box-shadow: 4px 0 32px rgba(0,0,0,0.12);
+  box-shadow: 4px 0 48px rgba(0,0,0,0.15);
 }
 
-/* Section pill label */
-.section-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #f0f0f0;
-  border-radius: 100px;
-  padding: 4px 12px 4px 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #1C1C1E;
-  margin-bottom: 16px;
-}
-
-.section-pill::before {
-  content: "●";
-  color: #00C9A7;
-  font-size: 8px;
+/* ── Horizontal rule divider ───────────────────────────────────── */
+.teal-rule {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #00C9A7;
+  border-radius: 2px;
+  margin-bottom: 24px;
 }

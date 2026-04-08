@@ -4,8 +4,8 @@ import { useState, useEffect, ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import DemoModal from "./DemoModal";
 import {
-  Phone, GitBranch, MessageSquare,
-  RefreshCw, Clock, CalendarCheck, AlertTriangle, Shield, Bell,
+  Phone, ArrowLeftRight, MessageSquare,
+  Clock, CalendarCheck, AlertTriangle, Shield, Bell,
   ListOrdered, LayoutDashboard, Server, ShieldOff, FileCheck,
   Calendar, Settings, Zap, PhoneIncoming,
   Menu, X as XIcon,
@@ -156,17 +156,45 @@ const copy = {
       ],
     },
     compare: {
-      pill: "Why Jana",
-      heading: "Jana vs. the alternatives",
-      recommended: "Recommended",
-      cols: ["Jana", "Voicemail", "Receptionist"],
-      rows: [
-        { label: "Answers 24/7", vals: ["✓", "✓", "✗"] },
-        { label: "Books appointments", vals: ["✓", "✗", "✓"] },
-        { label: "Natural conversation", vals: ["✓", "✗", "✓"] },
-        { label: "Emergency triage", vals: ["✓", "✗", "✓"] },
-        { label: "Multilingual", vals: ["✓", "✗", "Limited"] },
-        { label: "Monthly cost", vals: ["CHF 399", "Free", "CHF 4\u2019000+"] },
+      pill: "Without Jana vs. with Jana",
+      heading: "Three moments. Every day.",
+      scenarios: [
+        {
+          without: {
+            tag: "Without Jana",
+            title: "Reception interrupted — again.",
+            desc: "The phone rings mid-consultation. Either the patient in the chair waits, or the conversation gets cut short. Both feel disrespected.",
+          },
+          with: {
+            tag: "With Jana",
+            title: "Full attention for every patient.",
+            desc: "Jana handles all routine calls. Your team stays present — for the conversations that actually matter.",
+          },
+        },
+        {
+          without: {
+            tag: "Without Jana",
+            title: "19:12. No one picks up.",
+            desc: "A patient wants to cancel or reschedule after hours. They reach voicemail. The slot stays blocked. No one reacts until the next morning.",
+          },
+          with: {
+            tag: "With Jana",
+            title: "Jana is always there.",
+            desc: "Available around the clock. Cancellations are logged immediately, and the open slot is automatically filled from your waitlist.",
+          },
+        },
+        {
+          without: {
+            tag: "Without Jana",
+            title: "Last-minute cancellation. Empty slot.",
+            desc: "A patient cancels the same morning. There's no time to call through the waitlist. The appointment stays empty.",
+          },
+          with: {
+            tag: "With Jana",
+            title: "Every gap gets filled automatically.",
+            desc: "Jana spots the open slot and contacts the next patient on your waitlist — no manual work, no wasted time.",
+          },
+        },
       ],
     },
     faq: {
@@ -296,7 +324,7 @@ const copy = {
         },
         {
           title: "Patienten wollen flexibel sein. Ihr Empfang kann nicht immer.",
-          desc: "Wer ausserhalb der Öffnungszeiten umbuchen oder absagen möchte, landet auf dem Anrufbeantworter — und bucht beim nächsten Zahnarzt.",
+          desc: "Wer ausserhalb der Öffnungszeiten umbuchen oder absagen möchte, landet auf dem Anrufbeantworter.",
         },
       ],
     },
@@ -388,17 +416,45 @@ const copy = {
       ],
     },
     compare: {
-      pill: "Warum Jana",
-      heading: "Jana vs. die Alternativen",
-      recommended: "Empfohlen",
-      cols: ["Jana", "Sprachbox", "Empfangskraft"],
-      rows: [
-        { label: "Antwortet 24/7", vals: ["\u2713", "\u2713", "\u2717"] },
-        { label: "Bucht Termine", vals: ["\u2713", "\u2717", "\u2713"] },
-        { label: "Natürliche Sprache", vals: ["\u2713", "\u2717", "\u2713"] },
-        { label: "Notfall-Triage", vals: ["\u2713", "\u2717", "\u2713"] },
-        { label: "Mehrsprachig", vals: ["\u2713", "\u2717", "Begrenzt"] },
-        { label: "Monatliche Kosten", vals: ["CHF 399", "Gratis", "CHF 4\u2019000+"] },
+      pill: "Ohne Jana vs. mit Jana",
+      heading: "Drei Momente. Jeden Tag.",
+      scenarios: [
+        {
+          without: {
+            tag: "Ohne Jana",
+            title: "Empfang unterbrochen — schon wieder.",
+            desc: "Das Telefon klingelt mitten in der Beratung. Entweder der Patient im Stuhl wartet, oder das Gespräch wird abgebrochen. Beides fühlt sich falsch an.",
+          },
+          with: {
+            tag: "Mit Jana",
+            title: "Volle Aufmerksamkeit für jeden Patienten.",
+            desc: "Jana übernimmt alle Routineanrufe. Ihr Team bleibt präsent — für die Gespräche, die wirklich zählen.",
+          },
+        },
+        {
+          without: {
+            tag: "Ohne Jana",
+            title: "19:12 Uhr. Niemand hebt ab.",
+            desc: "Ein Patient möchte ausserhalb der Öffnungszeiten absagen oder umbuchen. Er landet auf dem Anrufbeantworter. Der Slot bleibt blockiert — bis zum nächsten Morgen.",
+          },
+          with: {
+            tag: "Mit Jana",
+            title: "Jana ist immer da.",
+            desc: "Rund um die Uhr erreichbar. Absagen werden sofort eingetragen, der freie Slot automatisch aus der Warteliste gefüllt.",
+          },
+        },
+        {
+          without: {
+            tag: "Ohne Jana",
+            title: "Kurzfristige Absage. Leere Lücke.",
+            desc: "Ein Patient sagt am selben Morgen ab. Keine Zeit, die Warteliste durchzurufen. Der Termin bleibt leer.",
+          },
+          with: {
+            tag: "Mit Jana",
+            title: "Jede Lücke wird automatisch gefüllt.",
+            desc: "Jana erkennt den freien Slot und kontaktiert sofort den nächsten Patienten auf der Warteliste — kein manueller Aufwand.",
+          },
+        },
       ],
     },
     faq: {
@@ -507,8 +563,8 @@ const DARK_CARD = {
 function SectionPill({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
     <span
-      className="section-pill"
-      style={dark ? { background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.8)" } : undefined}
+      className={dark ? "section-pill section-pill-dark" : "section-pill"}
+      style={dark ? { borderColor: "rgba(0,201,167,0.3)", color: "rgba(0,201,167,0.9)" } : undefined}
     >
       {children}
     </span>
@@ -524,10 +580,10 @@ function IconBox({ children, dark = false }: { children: ReactNode; dark?: boole
     <div
       className="flex items-center justify-center shrink-0"
       style={{
-        width: 44,
-        height: 44,
-        borderRadius: 10,
-        background: dark ? "rgba(0,201,167,0.15)" : "#E6FBF7",
+        width: 52,
+        height: 52,
+        borderRadius: 12,
+        background: dark ? "rgba(0,201,167,0.2)" : "#D1F5EE",
       }}
     >
       {children}
@@ -543,10 +599,10 @@ function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; 
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.01, margin: "0px 0px -40px 0px" }}
-      transition={{ duration: 0.45, ease: "easeOut", delay: delay / 1000 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: delay / 1000 }}
     >
       {children}
     </motion.div>
@@ -792,53 +848,50 @@ function ChatMockup({ lang }: { lang: Lang }) {
 /* ------------------------------------------------------------------ */
 
 function ProblemSVG1() {
+  const calls = [
+    { name: "Anna Berger" },
+    { name: "Thomas Koch" },
+    { name: "Maria Meier" },
+    { name: "Peter Huber" },
+  ];
   return (
-    <div style={{ borderRadius: 16, overflow: "hidden", background: "#1A1A2E", padding: "16px 20px 14px", boxShadow: "0 4px 20px rgba(0,0,0,0.18)" }}>
-      <div className="flex items-center justify-between" style={{ marginBottom: 14 }}>
-        <span style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", fontWeight: 500 }}>09:41</span>
-        <div style={{ width: 14, height: 7, borderRadius: 2, border: "1px solid rgba(255,255,255,0.3)", position: "relative" }}>
-          <div style={{ position: "absolute", left: 1, top: 1, bottom: 1, width: "60%", background: "rgba(255,255,255,0.3)", borderRadius: 1 }} />
+    <div style={{ background: "white", borderRadius: 12, border: "1px solid #F3F4F6", boxShadow: "0 1px 8px rgba(0,0,0,0.06)", overflow: "hidden" }}>
+      {calls.map((c, i) => (
+        <div key={c.name} className="flex items-center justify-between px-4 py-3" style={{ borderTop: i > 0 ? "1px solid #F3F4F6" : "none" }}>
+          <div className="flex items-center gap-3">
+            <PhoneIncoming size={15} style={{ color: "#EF4444", flexShrink: 0 }} />
+            <span style={{ fontSize: 13, fontWeight: 500, color: "#1A1A1A" }}>{c.name}</span>
+          </div>
+          <span style={{ fontSize: 12, color: "#EF4444", fontWeight: 500 }}>Verpasst</span>
         </div>
-      </div>
-      <div className="flex items-center gap-3" style={{ marginBottom: 12 }}>
-        <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M16.5 1L21 5.5M21 1L16.5 5.5" stroke="#EF4444" strokeWidth="2" strokeLinecap="round"/>
-            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" stroke="#EF4444" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <p style={{ fontSize: 13, fontWeight: 600, color: "white", lineHeight: 1.2 }}>Praxis Müller</p>
-          <p style={{ fontSize: 11, color: "#EF4444", fontWeight: 500 }}>Verpasst · 3× heute</p>
-        </div>
-      </div>
-      <div className="flex gap-2">
-        <div style={{ flex: 1, background: "rgba(255,255,255,0.08)", borderRadius: 8, padding: "7px 0", textAlign: "center" }}>
-          <span style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", fontWeight: 500 }}>Nachricht</span>
-        </div>
-        <div style={{ flex: 1, background: "rgba(29,158,117,0.2)", borderRadius: 8, padding: "7px 0", textAlign: "center" }}>
-          <span style={{ fontSize: 11, color: "#1D9E75", fontWeight: 600 }}>Rückruf</span>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
 
 function ProblemSVG2() {
-  const rows = [
-    { q: "Wann haben Sie geöffnet?", a: "08:00–17:00 Uhr" },
-    { q: "Wann haben Sie geöffnet?", a: "08:00–17:00 Uhr" },
-    { q: "Wann haben Sie geöffnet?", a: "08:00–17:00 Uhr" },
-  ];
+  const rounds = [1, 2, 3];
   return (
-    <div style={{ background: "#F9FAFB", borderRadius: 16, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
-      {rows.map((row, i) => (
-        <div key={i} style={{ display: "flex", flexDirection: "column", gap: 4, opacity: i === 0 ? 1 : i === 1 ? 0.55 : 0.25 }}>
-          <div style={{ alignSelf: "flex-end", background: "#E5E7EB", borderRadius: "12px 12px 4px 12px", padding: "5px 10px", fontSize: 11, color: "#374151" }}>
-            {row.q}
+    <div style={{ background: "#F9FAFB", borderRadius: 12, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
+      {rounds.map((_, i) => (
+        <div key={i} style={{ display: "flex", flexDirection: "column", gap: 5, opacity: i === 0 ? 1 : i === 1 ? 0.55 : 0.25 }}>
+          {/* Patient (left) */}
+          <div className="flex items-end gap-2">
+            <div style={{ width: 22, height: 22, borderRadius: "50%", background: "#E5E7EB", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#9CA3AF" strokeWidth="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round"/></svg>
+            </div>
+            <div style={{ background: "#E5E7EB", borderRadius: "12px 12px 12px 3px", padding: "5px 10px", fontSize: 11, color: "#374151" }}>
+              Wann haben Sie geöffnet?
+            </div>
           </div>
-          <div style={{ alignSelf: "flex-start", background: "#1D9E75", borderRadius: "12px 12px 12px 4px", padding: "5px 10px", fontSize: 11, color: "white" }}>
-            {row.a}
+          {/* Practice (right) */}
+          <div className="flex items-end justify-end gap-2">
+            <div style={{ background: "#1D9E75", borderRadius: "12px 12px 3px 12px", padding: "5px 10px", fontSize: 11, color: "white" }}>
+              08:00–17:00 Uhr
+            </div>
+            <div style={{ width: 22, height: 22, borderRadius: "50%", background: "#1D9E75", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <span style={{ fontSize: 10, fontWeight: 700, color: "white" }}>P</span>
+            </div>
           </div>
         </div>
       ))}
@@ -847,31 +900,29 @@ function ProblemSVG2() {
 }
 
 function ProblemSVG3() {
-  const days = ["Mo", "Di", "Mi", "Do", "Fr"];
-  const slots = [0, 1, 2];
   return (
-    <div style={{ background: "#F9FAFB", borderRadius: 16, padding: "14px 16px", position: "relative", overflow: "hidden" }}>
-      <div className="flex items-center justify-between" style={{ marginBottom: 10 }}>
-        <span style={{ fontSize: 11, fontWeight: 600, color: "#374151" }}>April 2026</span>
-        <span style={{ fontSize: 10, color: "#9CA3AF" }}>KW 15</span>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 4, marginBottom: 4 }}>
-        {days.map(d => (
-          <div key={d} style={{ textAlign: "center", fontSize: 10, color: "#9CA3AF", fontWeight: 500 }}>{d}</div>
-        ))}
-      </div>
-      {slots.map(ri => (
-        <div key={ri} style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 4, marginBottom: 4 }}>
-          {days.map((_, ci) => (
-            <div key={ci} style={{ height: 20, borderRadius: 4, background: "#FEE2E2", border: "1px solid #FECACA" }} />
-          ))}
+    <div style={{ background: "white", borderRadius: 12, border: "1px solid #F3F4F6", boxShadow: "0 1px 8px rgba(0,0,0,0.06)", padding: "16px" }}>
+      {/* Cancelled appointment row */}
+      <div style={{ position: "relative" }}>
+        <div className="flex items-center gap-3">
+          <Calendar size={15} style={{ color: "#9CA3AF", flexShrink: 0 }} />
+          <span style={{ fontSize: 13, fontWeight: 500, color: "#1A1A1A" }}>Di 14:00 · Frau Müller</span>
         </div>
-      ))}
-      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(249,250,251,0.75)", backdropFilter: "blur(2px)" }}>
-        <div style={{ background: "white", border: "1px solid #E5E7EB", borderRadius: 8, padding: "6px 14px", boxShadow: "0 2px 12px rgba(0,0,0,0.1)" }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: "#EF4444" }}>Kein freier Termin</span>
-        </div>
+        {/* Red strikethrough */}
+        <div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: 1.5, background: "#EF4444", opacity: 0.7 }} />
       </div>
+      <p style={{ fontSize: 11, color: "#9CA3AF", marginTop: 10 }}>Abgesagt · 19:47 Uhr</p>
+      {/* Divider */}
+      <div style={{ height: 1, background: "#F3F4F6", margin: "14px 0" }} />
+      {/* Second row - greyed out to fill space */}
+      <div style={{ position: "relative", opacity: 0.35 }}>
+        <div className="flex items-center gap-3">
+          <Calendar size={15} style={{ color: "#9CA3AF", flexShrink: 0 }} />
+          <span style={{ fontSize: 13, fontWeight: 500, color: "#1A1A1A" }}>Mi 10:30 · Hr. Wagner</span>
+        </div>
+        <div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: 1.5, background: "#EF4444", opacity: 0.7 }} />
+      </div>
+      <p style={{ fontSize: 11, color: "#9CA3AF", marginTop: 10, opacity: 0.35 }}>Abgesagt · 22:13 Uhr</p>
     </div>
   );
 }
@@ -923,26 +974,9 @@ export default function LandingPage() {
 
   return (
     <>
-      <div className="flex flex-col flex-1 font-sans" style={{ background: "white" }}>
+      <div className="flex flex-col flex-1 font-sans overflow-x-hidden" style={{ background: "white" }}>
 
-        {/* ── Announcement banner ────────────────────────────────── */}
-        {!bannerDismissed && (
-          <div className="w-full text-white py-2 px-4 text-xs font-medium relative flex items-center justify-center gap-3" style={{ background: "#00C9A7" }}>
-            <span style={{ opacity: 0.95 }}>
-              {lang === "de" ? "🇨🇭 Speziell für Schweizer Zahnarztpraxen — Einsatzbereit in 24h — kein IT-Aufwand, keine Bindung" : "🇨🇭 Built for Swiss dental practices — Live in 24h, no IT required, no lock-in"}
-            </span>
-            <button onClick={() => setModalOpen(true)} className="underline underline-offset-2 hover:no-underline font-semibold shrink-0">
-              {lang === "de" ? "Demo anfragen →" : "Request demo →"}
-            </button>
-            <button
-              onClick={() => { setBannerDismissed(true); sessionStorage.setItem("barDismissed", "true"); }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 opacity-70 hover:opacity-100 transition-opacity"
-              aria-label="Schließen"
-            >
-              <XIcon size={13} stroke="white" />
-            </button>
-          </div>
-        )}
+        {/* Announcement banner removed */}
 
         {/* ── Nav ──────────────────────────────────────────────────── */}
         <nav
@@ -1050,10 +1084,10 @@ export default function LandingPage() {
         {/* ── Hero ─────────────────────────────────────────────────── */}
         <section
           id="hero"
-          className="relative overflow-hidden"
+          className="relative overflow-hidden hero-noise hero-glow"
           style={{ minHeight: "100vh", background: "#08070E", display: "flex", alignItems: "center" }}
         >
-          <div className="w-full max-w-[1100px] mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="relative z-10 w-full max-w-[1100px] mx-auto px-6 pt-36 pb-28 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left */}
             <motion.div
               initial="hidden"
@@ -1064,7 +1098,7 @@ export default function LandingPage() {
                 <h1
                   key="h"
                   className="font-serif whitespace-pre-line"
-                  style={{ fontSize: "clamp(2.8rem, 5.5vw, 4rem)", lineHeight: 1.08, letterSpacing: "-0.025em", color: "white" }}
+                  style={{ fontSize: "clamp(2.8rem, 5.5vw, 4rem)", lineHeight: 1.15, letterSpacing: "-0.025em", color: "white" }}
                 >
                   {t.hero.headline}
                 </h1>,
@@ -1081,18 +1115,17 @@ export default function LandingPage() {
                   </button>
                   <button
                     onClick={() => scrollTo("how-it-works")}
-                    className="btn-secondary font-medium rounded-xl"
-                    style={{ border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.85)", background: "transparent", fontSize: 15, padding: "13px 28px" }}
+                    style={{ background: "none", border: "none", cursor: "pointer", fontSize: 15, color: "rgba(255,255,255,0.45)", padding: "13px 4px", fontFamily: "inherit" }}
                   >
                     {t.hero.cta2}
                   </button>
                 </div>,
-                <p key="trust" style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>{t.hero.trust}</p>,
+                <p key="trust" style={{ fontSize: 11, color: "rgba(255,255,255,0.3)" }}>{t.hero.trust}</p>,
               ].map((el, i) => (
                 <motion.div
                   key={i}
                   variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0, 0, 0.2, 1] } } }}
-                  style={{ marginBottom: i < 3 ? 24 : 0 }}
+                  style={{ marginBottom: i === 0 ? 40 : i === 1 ? 36 : i === 2 ? 24 : 0 }}
                 >
                   {el}
                 </motion.div>
@@ -1100,11 +1133,11 @@ export default function LandingPage() {
             </motion.div>
             {/* Right — hero mockup */}
             <motion.div
-              className="hidden lg:flex justify-end items-start"
+              className="hidden lg:flex justify-end items-start animate-float"
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, ease: "easeOut", delay: 0.4 }}
-              style={{ marginRight: -60 }}
+              style={{ marginRight: -60, marginTop: 40 }}
             >
               <HeroMockup lang={lang} />
             </motion.div>
@@ -1126,15 +1159,15 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {t.kernfunktionen.cards.map((card, i) => {
                 const icons = [
-                  <Phone size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
-                  <GitBranch size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
-                  <MessageSquare size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                  <Phone size={24} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                  <ArrowLeftRight size={24} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                  <MessageSquare size={24} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
                 ];
                 return (
                   <FadeIn key={card.title} delay={i * 80}>
-                    <div className="card-hover flex flex-col h-full p-7" style={CARD}>
+                    <div className="card-hover flex flex-col h-full p-7" style={{ ...CARD, borderTop: "2px solid #00C9A7" }}>
                       <IconBox>{icons[i]}</IconBox>
-                      <h3 style={{ fontSize: 17, fontWeight: 600, color: "#1A1A1A", margin: "16px 0 8px" }}>{card.title}</h3>
+                      <h3 style={{ fontSize: 17, fontWeight: 600, color: "#1A1A1A", margin: "20px 0 8px" }}>{card.title}</h3>
                       <p style={{ fontSize: 14, color: "#6B7280", lineHeight: 1.65, flex: 1 }}>{card.desc}</p>
                       <button
                         onClick={() => scrollTo(card.scrollTo)}
@@ -1151,7 +1184,7 @@ export default function LandingPage() {
         </section>
 
         {/* ── Problems ─────────────────────────────────────────────── */}
-        <section id="problem" style={{ background: "#F5F5F5", padding: "96px 0" }}>
+        <section id="problem" className="relative grain-bg" style={{ background: "#F5F5F5", padding: "96px 0" }}>
           <div className="max-w-[1100px] mx-auto px-6">
             <FadeIn>
               <SectionPill>{t.problems.pill}</SectionPill>
@@ -1182,8 +1215,8 @@ export default function LandingPage() {
         </section>
 
         {/* ── Call Flow — dark, horizontal ─────────────────────────── */}
-        <section id="how-it-works" style={{ background: "#08070E", padding: "96px 0" }}>
-          <div className="max-w-[1100px] mx-auto px-6">
+        <section id="how-it-works" className="relative hero-noise" style={{ background: "#08070E", padding: "96px 0" }}>
+          <div className="relative z-10 max-w-[1100px] mx-auto px-6">
             <FadeIn>
               <SectionPill dark>{t.callFlow.pill}</SectionPill>
               <h2 className="font-serif" style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)", lineHeight: 1.15, letterSpacing: "-0.02em", color: "white", marginBottom: 56 }}>
@@ -1269,25 +1302,31 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ── Stats ────────────────────────────────────────────────── */}
-        <section style={{ background: "#F5F5F5", padding: "96px 0", borderTop: "1px solid #E5E7EB" }}>
-          <div className="max-w-[1100px] mx-auto px-6">
+        {/* ── Stats — editorial dark ─────────────────────────────── */}
+        <section className="relative hero-noise" style={{ background: "#08070E", padding: "96px 0" }}>
+          <div className="relative z-10 max-w-[1100px] mx-auto px-6">
             <FadeIn>
-              <SectionPill>{t.stats.pill}</SectionPill>
-              <h2 className="font-serif" style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)", lineHeight: 1.15, letterSpacing: "-0.02em", color: "#1A1A1A", marginBottom: 8 }}>
+              <SectionPill dark>{t.stats.pill}</SectionPill>
+              <h2 className="font-serif" style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)", lineHeight: 1.15, letterSpacing: "-0.02em", color: "white", marginBottom: 8 }}>
                 {t.stats.heading}
               </h2>
-              <p style={{ fontSize: 15, color: "#9CA3AF", fontStyle: "italic", marginBottom: 56 }}>{t.stats.subtext}</p>
+              <p style={{ fontSize: 15, color: "rgba(255,255,255,0.4)", fontStyle: "italic", marginBottom: 64 }}>{t.stats.subtext}</p>
             </FadeIn>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0">
               {t.stats.items.map((stat, i) => (
-                <FadeIn key={stat.label} delay={i * 80}>
-                  <div>
-                    <p style={{ fontSize: "clamp(2.5rem, 5vw, 3.5rem)", fontWeight: 700, color: "#00C9A7", lineHeight: 1, letterSpacing: "-0.02em", marginBottom: 8 }}>
+                <FadeIn key={stat.label} delay={i * 100}>
+                  <div
+                    style={{
+                      padding: "0 32px 0 0",
+                      borderRight: i < 3 ? "1px solid rgba(255,255,255,0.07)" : "none",
+                      marginRight: i < 3 ? 32 : 0,
+                    }}
+                  >
+                    <p className="stat-num" style={{ fontSize: "clamp(2.8rem, 5vw, 4rem)", fontWeight: 700, lineHeight: 1, letterSpacing: "-0.03em", marginBottom: 12 }}>
                       {stat.num}
                     </p>
-                    <p style={{ fontSize: 15, fontWeight: 600, color: "#1A1A1A", marginBottom: 6 }}>{stat.label}</p>
-                    <p style={{ fontSize: 13, color: "#9CA3AF", lineHeight: 1.5 }}>{stat.desc}</p>
+                    <p style={{ fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,0.8)", marginBottom: 6 }}>{stat.label}</p>
+                    <p style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", lineHeight: 1.55 }}>{stat.desc}</p>
                   </div>
                 </FadeIn>
               ))}
@@ -1296,7 +1335,7 @@ export default function LandingPage() {
         </section>
 
         {/* ── Setup Steps ──────────────────────────────────────────── */}
-        <section style={{ background: "#F5F5F5", padding: "96px 0" }}>
+        <section className="relative grain-bg" style={{ background: "#F5F5F5", padding: "96px 0" }}>
           <div className="max-w-[1100px] mx-auto px-6">
             <FadeIn>
               <SectionPill>{t.setup.pill}</SectionPill>
@@ -1339,67 +1378,60 @@ export default function LandingPage() {
                 {t.functions.heading}
               </h2>
             </FadeIn>
-            {/* Hero feature card */}
-            <FadeIn>
-              <div
-                className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-6 p-8 lg:p-10"
-                style={{ ...CARD, border: "1.5px solid #00C9A7" }}
-              >
-                <div>
-                  <IconBox>
-                    <MessageSquare size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />
-                  </IconBox>
-                  <h3 style={{ fontSize: 20, fontWeight: 600, color: "#1A1A1A", margin: "16px 0 8px" }}>{t.functions.chat.title}</h3>
-                  <p style={{ fontSize: 15, color: "#6B7280", lineHeight: 1.6, marginBottom: 12 }}>{t.functions.chat.desc}</p>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: "#00C9A7", letterSpacing: "0.03em" }}>{t.functions.chat.tag}</p>
-                </div>
-                <div style={{ background: "#F9FAFB", borderRadius: 12, padding: 20, border: "1px solid #F3F4F6" }}>
-                  <div className="flex items-center gap-2 mb-4 pb-3" style={{ borderBottom: "1px solid #F3F4F6" }}>
-                    <div className="flex items-center justify-center" style={{ width: 28, height: 28, borderRadius: "50%", background: "#00C9A7" }}>
-                      <span style={{ color: "white", fontWeight: 700, fontSize: 12 }}>J</span>
+            {/* 2-col layout: left = chat mockup, right = 6 features in 2-col grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+              {/* Left — chat demo */}
+              <FadeIn>
+                <div style={{ ...CARD, border: "1.5px solid #00C9A7", padding: 24, position: "sticky", top: 100 }}>
+                  <div className="flex items-center gap-2 mb-4 pb-4" style={{ borderBottom: "1px solid #F3F4F6" }}>
+                    <div className="flex items-center justify-center" style={{ width: 30, height: 30, borderRadius: "50%", background: "#00C9A7" }}>
+                      <span style={{ color: "white", fontWeight: 700, fontSize: 13 }}>J</span>
                     </div>
                     <div>
-                      <p style={{ fontSize: 12, fontWeight: 600, color: "#1A1A1A" }}>Jana</p>
+                      <p style={{ fontSize: 13, fontWeight: 600, color: "#1A1A1A" }}>Jana</p>
                       <p style={{ fontSize: 11, color: "#00C9A7" }}>● Online</p>
                     </div>
                   </div>
                   <ChatMockup lang={lang} />
+                  <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid #F3F4F6" }}>
+                    <p style={{ fontSize: 12, fontWeight: 600, color: "#00C9A7", letterSpacing: "0.03em" }}>{t.functions.chat.tag}</p>
+                  </div>
                 </div>
-              </div>
-            </FadeIn>
-            {/* 5 uniform cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {t.functions.items.map((fn, i) => {
-                const fnIcons = [
-                  <Phone size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
-                  <CalendarCheck size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
-                  <AlertTriangle size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
-                  <Shield size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
-                  <Bell size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
-                ];
-                return (
-                  <FadeIn key={fn.title} delay={i * 55}>
-                    <motion.div
-                      className="card-hover flex flex-col p-7 h-full"
-                      style={CARD}
-                      whileHover={{ y: -4 }}
-                      transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                    >
-                      <IconBox>{fnIcons[i]}</IconBox>
-                      <h3 style={{ fontSize: 16, fontWeight: 600, color: "#1A1A1A", margin: "14px 0 4px" }}>{fn.title}</h3>
-                      <p style={{ fontSize: 13, fontWeight: 500, color: "#00C9A7", marginBottom: 8 }}>{fn.outcome}</p>
-                      <p style={{ fontSize: 14, color: "#6B7280", lineHeight: 1.65 }}>{fn.desc}</p>
-                    </motion.div>
+              </FadeIn>
+              {/* Right — 6 features in 2×3 grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { icon: <MessageSquare size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />, title: t.functions.chat.title, outcome: t.functions.chat.tag.split("·")[0].trim(), desc: t.functions.chat.desc },
+                  ...t.functions.items.map((fn, i) => ({
+                    icon: [
+                      <Phone size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                      <CalendarCheck size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                      <AlertTriangle size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                      <Shield size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                      <Bell size={20} strokeWidth={1.5} style={{ color: "#00C9A7" }} />,
+                    ][i],
+                    title: fn.title,
+                    outcome: fn.outcome,
+                    desc: fn.desc,
+                  })),
+                ].map((fn, i) => (
+                  <FadeIn key={fn.title} delay={i * 50}>
+                    <div className="card-hover flex flex-col p-5 h-full" style={CARD}>
+                      <IconBox>{fn.icon}</IconBox>
+                      <h3 style={{ fontSize: 14, fontWeight: 600, color: "#1A1A1A", margin: "12px 0 3px" }}>{fn.title}</h3>
+                      <p style={{ fontSize: 12, fontWeight: 500, color: "#00C9A7", marginBottom: 6 }}>{fn.outcome}</p>
+                      <p style={{ fontSize: 13, color: "#6B7280", lineHeight: 1.6 }}>{fn.desc}</p>
+                    </div>
                   </FadeIn>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* ── SMS + Dashboard — dark ────────────────────────────────── */}
-        <section style={{ background: "#08070E", padding: "96px 0" }}>
-          <div className="max-w-[1100px] mx-auto px-6">
+        <section className="relative hero-noise" style={{ background: "#08070E", padding: "96px 0" }}>
+          <div className="relative z-10 max-w-[1100px] mx-auto px-6">
             <FadeIn>
               <SectionPill dark>{t.sms.pill}</SectionPill>
               <h2 className="font-serif" style={{ fontSize: "clamp(2rem, 4.5vw, 3.25rem)", lineHeight: 1.15, letterSpacing: "-0.02em", color: "white", marginBottom: 48 }}>
@@ -1428,7 +1460,7 @@ export default function LandingPage() {
         </section>
 
         {/* ── Security / Trust ─────────────────────────────────────── */}
-        <section style={{ background: "#F5F5F5", padding: "96px 0" }}>
+        <section className="relative grain-bg" style={{ background: "#F5F5F5", padding: "96px 0" }}>
           <div className="max-w-[1100px] mx-auto px-6">
             <FadeIn>
               <SectionPill>{t.trust.pill}</SectionPill>
@@ -1457,8 +1489,8 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ── Comparison table ─────────────────────────────────────── */}
-        <section style={{ background: "white", padding: "96px 0" }}>
+        {/* ── Before / After scenarios ──────────────────────────────── */}
+        <section className="relative grain-bg" style={{ background: "#F5F5F5", padding: "96px 0" }}>
           <div className="max-w-[1100px] mx-auto px-6">
             <FadeIn>
               <SectionPill>{t.compare.pill}</SectionPill>
@@ -1466,72 +1498,33 @@ export default function LandingPage() {
                 {t.compare.heading}
               </h2>
             </FadeIn>
-            <FadeIn delay={60}>
-              {/* Outer card */}
-              <div style={{ ...CARD, overflow: "visible", padding: 0, position: "relative" }}>
-                {/* "Empfohlen" badge */}
-                <div style={{ position: "absolute", top: -14, left: "37.5%", transform: "translateX(-50%)", zIndex: 10 }}>
-                  <span style={{ background: "white", color: "#00C9A7", border: "1px solid #00C9A7", borderRadius: 999, padding: "3px 12px", fontSize: 11, fontWeight: 600 }}>
-                    {t.compare.recommended}
-                  </span>
-                </div>
-                {/* Floating teal column background */}
-                <div style={{
-                  position: "absolute",
-                  top: -12,
-                  bottom: -12,
-                  left: "25%",
-                  width: "25%",
-                  background: "#00C9A7",
-                  borderRadius: 16,
-                  zIndex: 0,
-                }} />
-                {/* Table */}
-                <div style={{ position: "relative", zIndex: 1, borderRadius: 16, overflow: "hidden" }}>
-                  {/* Header */}
-                  <div className="grid grid-cols-4" style={{ borderBottom: "1px solid #F3F4F6" }}>
-                    <div style={{ padding: "20px 16px", background: "white" }} />
-                    {t.compare.cols.map((col, ci) => (
-                      <div key={col} className="flex flex-col items-center justify-center" style={{ padding: "20px 8px", background: ci === 0 ? "transparent" : "white", borderLeft: ci > 0 ? "1px solid #F3F4F6" : "none" }}>
-                        {ci === 0 ? (
-                          <>
-                            <div className="flex items-center justify-center mb-1" style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.25)" }}>
-                              <span style={{ color: "white", fontWeight: 700, fontSize: 13 }}>J</span>
-                            </div>
-                            <p style={{ fontWeight: 600, fontSize: 14, color: "white" }}>{col}</p>
-                          </>
-                        ) : (
-                          <p style={{ fontWeight: 500, fontSize: 14, color: "#6B7280" }}>{col}</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                  {/* Rows */}
-                  {t.compare.rows.map((row, ri) => (
-                    <div key={row.label} className="grid grid-cols-4" style={{ borderTop: "1px solid #F3F4F6", background: ri % 2 === 0 ? "white" : "#FAFAFA" }}>
-                      <div className="flex items-center px-4 py-4" style={{ background: ri % 2 === 0 ? "white" : "#FAFAFA" }}>
-                        <p style={{ fontSize: 14, fontWeight: 500, color: "#374151" }}>{row.label}</p>
-                      </div>
-                      {row.vals.map((val, vi) => (
-                        <div key={vi} className="flex items-center justify-center py-4" style={{ borderLeft: vi > 0 ? "1px solid #F3F4F6" : "none", background: vi === 0 ? "transparent" : (ri % 2 === 0 ? "white" : "#FAFAFA") }}>
-                          {val === "✓" ? (
-                            <div className="flex items-center justify-center" style={{ width: 24, height: 24, borderRadius: "50%", background: vi === 0 ? "rgba(255,255,255,0.25)" : "rgba(0,201,167,0.1)", border: vi === 0 ? "1.5px solid rgba(255,255,255,0.5)" : "none" }}>
-                              <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5l3 3 5-5" stroke={vi === 0 ? "white" : "#00C9A7"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                            </div>
-                          ) : val === "✗" ? (
-                            <div className="flex items-center justify-center" style={{ width: 24, height: 24, borderRadius: "50%", background: "#F3F4F6" }}>
-                              <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 1.5l6 6M7.5 1.5l-6 6" stroke="#9CA3AF" strokeWidth="1.4" strokeLinecap="round" /></svg>
-                            </div>
-                          ) : (
-                            <p style={{ fontSize: 13, fontWeight: vi === 0 ? 600 : 400, color: vi === 0 ? "white" : "#9CA3AF" }}>{val}</p>
-                          )}
-                        </div>
-                      ))}
+            <div className="flex flex-col gap-4">
+              {t.compare.scenarios.map((s, i) => (
+                <FadeIn key={i} delay={i * 80}>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden" style={{ borderRadius: 16, border: "1px solid #E5E7EB" }}>
+                    {/* Left — problem */}
+                    <div className="flex flex-col gap-3 p-7" style={{ background: "white" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#FEF2F2", border: "1px solid #FECACA", borderRadius: 999, padding: "3px 10px", fontSize: 11, fontWeight: 600, color: "#DC2626", width: "fit-content" }}>
+                        <span style={{ fontSize: 7 }}>●</span> {s.without.tag}
+                      </span>
+                      <h3 style={{ fontSize: 16, fontWeight: 600, color: "#1A1A1A", lineHeight: 1.3 }}>{s.without.title}</h3>
+                      <p style={{ fontSize: 14, color: "#6B7280", lineHeight: 1.65 }}>{s.without.desc}</p>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </FadeIn>
+                    {/* Divider */}
+                    <div className="hidden lg:flex items-center justify-center absolute" style={{ left: "calc(50% - 1px)", top: 0, bottom: 0, width: 2, background: "#E5E7EB" }}>
+                    </div>
+                    {/* Right — solution */}
+                    <div className="flex flex-col gap-3 p-7" style={{ background: "#F0FDF9", borderLeft: "1px solid #E5E7EB" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#D1FAE5", border: "1px solid #6EE7B7", borderRadius: 999, padding: "3px 10px", fontSize: 11, fontWeight: 600, color: "#059669", width: "fit-content" }}>
+                        <span style={{ fontSize: 7 }}>●</span> {s.with.tag}
+                      </span>
+                      <h3 style={{ fontSize: 16, fontWeight: 600, color: "#1A1A1A", lineHeight: 1.3 }}>{s.with.title}</h3>
+                      <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.65 }}>{s.with.desc}</p>
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -1557,7 +1550,7 @@ export default function LandingPage() {
         </section>
 
         {/* ── Pricing ──────────────────────────────────────────────── */}
-        <section id="pricing" style={{ background: "#F5F5F5", padding: "96px 0" }}>
+        <section id="pricing" className="relative grain-bg" style={{ background: "#F5F5F5", padding: "96px 0" }}>
           <div className="max-w-[1100px] mx-auto px-6">
             <FadeIn>
               <SectionPill>{t.pricing.pill}</SectionPill>
@@ -1655,7 +1648,7 @@ export default function LandingPage() {
         </section>
 
         {/* ── Final CTA ─────────────────────────────────────────────── */}
-        <section id="contact" style={{ background: "#08070E", padding: "96px 0" }}>
+        <section id="contact" className="relative hero-noise hero-glow" style={{ background: "#08070E", padding: "96px 0" }}>
           <div className="max-w-[700px] mx-auto px-6 text-center flex flex-col items-center">
             <FadeIn>
               {/* Stats */}
